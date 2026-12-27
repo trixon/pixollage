@@ -15,7 +15,6 @@
  */
 package se.trixon.pixollage.collage;
 
-import se.trixon.pixollage.cli.Photo;
 import java.awt.Dimension;
 import java.io.File;
 import java.io.IOException;
@@ -23,8 +22,9 @@ import javax.imageio.ImageIO;
 import org.apache.commons.io.FileUtils;
 import org.openide.modules.Places;
 import org.openide.util.Exceptions;
-import se.trixon.almond.util.GraphicsHelper;
-import se.trixon.almond.util.ImageScaler;
+import se.trixon.almond.swing.GraphicsHelper;
+import se.trixon.almond.swing.ImageScaler;
+import se.trixon.pixollage.cli.Photo;
 
 /**
  *

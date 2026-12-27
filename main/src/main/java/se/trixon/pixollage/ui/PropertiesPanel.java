@@ -15,10 +15,12 @@
  */
 package se.trixon.pixollage.ui;
 
-import se.trixon.almond.util.Dict;
-import se.trixon.almond.util.GraphicsHelper;
+import javax.swing.DefaultComboBoxModel;
+import se.trixon.almond.assets.dictionaries.Dict;
+import se.trixon.almond.swing.GraphicsHelper;
 import se.trixon.pixollage.Options;
 import static se.trixon.pixollage.Options.*;
+import se.trixon.pixollage.cli.Layout;
 import se.trixon.pixollage.collage.CollageProperties;
 
 /**
@@ -44,16 +46,19 @@ public class PropertiesPanel extends javax.swing.JPanel {
         var borderColor = borderColorPanel.getColor();
         var ratioHeight = (int) heightSpinner.getValue();
         var ratioWidth = (int) widthSpinner.getValue();
+        var layout = (Layout) layoutComboBox.getSelectedItem();
 
         var changed = borderSize != properties.getBorderSize()
                 || borderColor != properties.getBorderColor()
                 || ratioHeight != properties.getAspectRatioHeight()
-                || ratioWidth != properties.getAspectRatioWidth();
+                || ratioWidth != properties.getAspectRatioWidth()
+                || layout != properties.getLayout();
 
         properties.setBorderSize(borderSize);
         properties.setBorderColor(borderColor);
         properties.setAspectRatioHeight(ratioHeight);
         properties.setAspectRatioWidth(ratioWidth);
+        properties.setLayout(layout);
 
         var node = mOptions.getPreferences().node(properties.getId().toString());
         node.putLong("lastChanged", System.currentTimeMillis());
@@ -66,6 +71,7 @@ public class PropertiesPanel extends javax.swing.JPanel {
         widthSpinner.setValue(properties.getAspectRatioWidth());
         borderSpinner.setValue(properties.getBorderSize());
         borderColorPanel.setColor(properties.getBorderColor());
+        layoutComboBox.setSelectedItem(properties.getLayout());
     }
 
     /**
@@ -85,10 +91,13 @@ public class PropertiesPanel extends javax.swing.JPanel {
         borderLabel = new javax.swing.JLabel();
         borderSpinner = new javax.swing.JSpinner();
         borderColorLabel = new javax.swing.JLabel();
-        borderColorPanel = new se.trixon.almond.util.swing.ColorPanel();
+        borderColorPanel = new se.trixon.almond.swing.component.ColorPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         saveButton = new javax.swing.JButton();
+        borderLabel1 = new javax.swing.JLabel();
+        layoutLabel = new javax.swing.JLabel();
+        layoutComboBox = new javax.swing.JComboBox<>();
 
         ratioLabel.setFont(ratioLabel.getFont().deriveFont(ratioLabel.getFont().getStyle() | java.awt.Font.BOLD, ratioLabel.getFont().getSize()+2));
         org.openide.awt.Mnemonics.setLocalizedText(ratioLabel, org.openide.util.NbBundle.getMessage(PropertiesPanel.class, "PropertiesPanel.ratioLabel.text")); // NOI18N
@@ -133,6 +142,13 @@ public class PropertiesPanel extends javax.swing.JPanel {
             }
         });
 
+        borderLabel1.setFont(borderLabel1.getFont().deriveFont(borderLabel1.getFont().getStyle() | java.awt.Font.BOLD, borderLabel1.getFont().getSize()+2));
+        org.openide.awt.Mnemonics.setLocalizedText(borderLabel1, Dict.MODE.toString());
+
+        org.openide.awt.Mnemonics.setLocalizedText(layoutLabel, org.openide.util.NbBundle.getMessage(PropertiesPanel.class, "PropertiesPanel.layoutLabel.text")); // NOI18N
+
+        layoutComboBox.setModel(new DefaultComboBoxModel<>(Layout.values()));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -140,6 +156,7 @@ public class PropertiesPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(layoutComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(saveButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(borderSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -164,7 +181,12 @@ public class PropertiesPanel extends javax.swing.JPanel {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(heightLabel)
                                     .addComponent(borderColorLabel))
-                                .addGap(0, 0, Short.MAX_VALUE)))))
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(borderLabel1)
+                            .addComponent(layoutLabel))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -191,7 +213,13 @@ public class PropertiesPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(borderSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(borderColorPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(borderLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(layoutLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(layoutComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
                 .addComponent(saveButton)
                 .addContainerGap())
         );
@@ -207,13 +235,16 @@ public class PropertiesPanel extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel borderColorLabel;
-    private se.trixon.almond.util.swing.ColorPanel borderColorPanel;
+    private se.trixon.almond.swing.component.ColorPanel borderColorPanel;
     private javax.swing.JLabel borderLabel;
+    private javax.swing.JLabel borderLabel1;
     private javax.swing.JSpinner borderSpinner;
     private javax.swing.JLabel heightLabel;
     private javax.swing.JSpinner heightSpinner;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JComboBox<Layout> layoutComboBox;
+    private javax.swing.JLabel layoutLabel;
     private javax.swing.JLabel ratioLabel;
     private javax.swing.JButton saveButton;
     private javax.swing.JLabel widthLabel;

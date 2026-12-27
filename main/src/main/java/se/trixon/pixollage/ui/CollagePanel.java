@@ -1,4 +1,4 @@
-/* 
+/*
  * Copyright 2025 Patrik Karlström <patrik@trixon.se>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,7 +18,7 @@ package se.trixon.pixollage.ui;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import se.trixon.almond.util.swing.SwingHelper;
+import se.trixon.almond.swing.SwingHelper;
 import se.trixon.pixollage.Options;
 import se.trixon.pixollage.collage.Collage;
 

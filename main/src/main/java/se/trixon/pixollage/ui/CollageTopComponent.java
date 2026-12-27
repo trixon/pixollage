@@ -34,8 +34,8 @@ import org.openide.util.Exceptions;
 import org.openide.util.lookup.AbstractLookup;
 import org.openide.util.lookup.InstanceContent;
 import org.openide.windows.TopComponent;
-import se.trixon.almond.util.Dict;
-import se.trixon.almond.util.swing.SwingHelper;
+import se.trixon.almond.assets.dictionaries.Dict;
+import se.trixon.almond.swing.SwingHelper;
 import se.trixon.pixollage.Pixollage;
 import se.trixon.pixollage.collage.Collage;
 

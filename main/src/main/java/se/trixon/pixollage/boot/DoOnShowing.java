@@ -23,9 +23,9 @@ import org.openide.awt.HtmlBrowser;
 import org.openide.util.Exceptions;
 import org.openide.windows.OnShowing;
 import org.openide.windows.WindowManager;
+import se.trixon.almond.core.SystemHelper;
 import se.trixon.almond.nbp.Almond;
-import se.trixon.almond.util.SystemHelper;
-import se.trixon.almond.util.swing.SwingHelper;
+import se.trixon.almond.swing.SwingHelper;
 
 /**
  *

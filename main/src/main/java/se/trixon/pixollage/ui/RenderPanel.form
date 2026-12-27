@@ -75,7 +75,7 @@
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Component class="se.trixon.almond.util.swing.dialogs.FileChooserPanel" name="fileChooserPanel">
+    <Component class="se.trixon.almond.swing.dialogs.FileChooserPanel" name="fileChooserPanel">
     </Component>
     <Component class="javax.swing.JLabel" name="widthLabel">
       <Properties>

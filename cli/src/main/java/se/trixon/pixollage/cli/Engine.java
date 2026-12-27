@@ -29,8 +29,8 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.Strings;
 import org.openide.util.Exceptions;
-import se.trixon.almond.util.GraphicsHelper;
-import se.trixon.almond.util.ImageScaler;
+import se.trixon.almond.swing.GraphicsHelper;
+import se.trixon.almond.swing.ImageScaler;
 
 /**
  *

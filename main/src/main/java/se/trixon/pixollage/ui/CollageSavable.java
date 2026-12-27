@@ -17,7 +17,7 @@ package se.trixon.pixollage.ui;
 
 import java.io.IOException;
 import org.netbeans.spi.actions.AbstractSavable;
-import se.trixon.almond.util.Dict;
+import se.trixon.almond.assets.dictionaries.Dict;
 import se.trixon.pixollage.Pixollage;
 import se.trixon.pixollage.collage.Collage;
 

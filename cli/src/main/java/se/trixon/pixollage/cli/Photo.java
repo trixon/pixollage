@@ -27,7 +27,7 @@ import java.io.IOException;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.openide.util.Exceptions;
-import se.trixon.almond.util.GraphicsHelper;
+import se.trixon.almond.swing.GraphicsHelper;
 
 /**
  *

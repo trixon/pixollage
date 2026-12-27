@@ -15,7 +15,7 @@
  */
 package se.trixon.pixollage.ui;
 
-import se.trixon.almond.util.Dict;
+import se.trixon.almond.assets.dictionaries.Dict;
 import se.trixon.pixollage.collage.CollageProperties;
 
 /**
@@ -61,7 +61,7 @@ public class RenderPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        fileChooserPanel = new se.trixon.almond.util.swing.dialogs.FileChooserPanel();
+        fileChooserPanel = new se.trixon.almond.swing.dialogs.FileChooserPanel();
         widthLabel = new javax.swing.JLabel();
         widthSpinner = new javax.swing.JSpinner();
         heightLabel = new javax.swing.JLabel();
@@ -163,7 +163,7 @@ public class RenderPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_heightSpinnerStateChanged
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private se.trixon.almond.util.swing.dialogs.FileChooserPanel fileChooserPanel;
+    private se.trixon.almond.swing.dialogs.FileChooserPanel fileChooserPanel;
     private javax.swing.JLabel heightLabel;
     private javax.swing.JSpinner heightSpinner;
     private javax.swing.JLabel ratioHeaderLabel;

@@ -25,12 +25,12 @@ import java.awt.Color;
 import java.io.File;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import org.openide.filesystems.FileChooserBuilder;
+import se.trixon.almond.core.GlobalState;
 import se.trixon.almond.nbp.Almond;
 import se.trixon.almond.nbp.FileChooserHelper;
-import se.trixon.almond.util.GlobalState;
-import se.trixon.almond.util.jackson.AwtColorHexARGBDeserializer;
-import se.trixon.almond.util.jackson.AwtColorHexARGBSerializer;
-import se.trixon.almond.util.swing.SwingHelper;
+import se.trixon.almond.swing.SwingHelper;
+import se.trixon.almond.swing.jackson.AwtColorHexARGBDeserializer;
+import se.trixon.almond.swing.jackson.AwtColorHexARGBSerializer;
 
 /**
  *

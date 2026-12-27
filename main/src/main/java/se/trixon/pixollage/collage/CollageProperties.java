@@ -21,6 +21,7 @@ import java.io.File;
 import java.util.UUID;
 import se.trixon.pixollage.Options;
 import static se.trixon.pixollage.Options.*;
+import se.trixon.pixollage.cli.Layout;
 import se.trixon.pixollage.cli.Settings;
 
 /**
@@ -46,6 +47,8 @@ public class CollageProperties {
     private File mRenderPath;
     @JsonProperty("renderWidth")
     private int mRenderWidth = 1920;
+    @JsonProperty("layout")
+    private Layout mLayout = Layout.RANDOM;
 
     public CollageProperties() {
     }
@@ -86,6 +89,10 @@ public class CollageProperties {
         return mId;
     }
 
+    public Layout getLayout() {
+        return mLayout;
+    }
+
     public int getRenderHeight() {
         return mRenderHeight;
     }
@@ -112,6 +119,10 @@ public class CollageProperties {
 
     public void setBorderSize(double borderSize) {
         mBorderSize = borderSize;
+    }
+
+    public void setLayout(Layout layout) {
+        mLayout = layout;
     }
 
     public void setRenderHeight(int renderHeight) {

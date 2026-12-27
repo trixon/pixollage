@@ -18,6 +18,14 @@
             <artifactId>org-openide-util</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-apache-commons-commons_io</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
             <groupId>info.picocli</groupId>
             <artifactId>picocli</artifactId>
             <version>4.7.7</version>
@@ -29,17 +37,13 @@
         </dependency>
         <dependency>
             <groupId>se.trixon.almond</groupId>
-            <artifactId>almond-util</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.github.oshi</groupId>
-                    <artifactId>oshi-core</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.commons</groupId>
-                    <artifactId>commons-csv</artifactId>
-                </exclusion>
-            </exclusions>
+            <artifactId>core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>se.trixon.almond</groupId>
+            <artifactId>swing</artifactId>
+            <version>5.0.0-SNAPSHOT</version>
+            <type>jar</type>
         </dependency>
     </dependencies>
 
@@ -82,15 +86,6 @@
                         <configuration>
                             <minimizeJar>false</minimizeJar>
                             <filters>
-                                <filter>
-                                    <artifact>se.trixon.almond:almond-util</artifact>
-                                    <excludes>
-                                        <exclude>se/trixon/almond/util/icon/**</exclude>
-                                        <exclude>se/trixon/almond/util/icons/**</exclude>
-                                        <exclude>se/trixon/almond/util/swing/**</exclude>
-                                        <exclude>se/trixon/almond/util/fx/**</exclude>
-                                    </excludes>
-                                </filter>
                             </filters>
                         </configuration>
                     </execution>
